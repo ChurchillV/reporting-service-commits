@@ -1,9 +1,6 @@
 package org.turntabl.reportingservice.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,11 +20,15 @@ public class AuditLog {
     @GeneratedValue
     private UUID id;
 
+    @Column(name="actor")
     private String actor;
 
+    @Column(name="action")
     private String action;
 
+    @Column(name="details")
     private String details;
 
-    private LocalDateTime timestamp;
+    @Column(name="created_at")
+    private LocalDateTime createDev;
 }

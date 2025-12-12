@@ -14,7 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "order_events")
+@Table(name = "order_event")
 @Builder
 public class OrderEvent {
     @Id
@@ -25,13 +25,13 @@ public class OrderEvent {
     private UUID orderId;
 
 
-    @Column(name = "event_type", nullable = false, length = 50)
+    @Column(name = "event_type", nullable = false)
     private String eventType;
 
     @Column(name = "event_timestamp", nullable = false)
     private LocalDateTime eventTimestamp;
 
-
+    @Column(name = "description", nullable = false)
     private String description;
 
     @Column(name = "created_at", nullable = false)
